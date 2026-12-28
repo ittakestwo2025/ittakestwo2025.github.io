@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>It Takes Two: User Study (closed)</title>
+  <meta name="description" content="A read-only archive of the user study: instructions, example trials and results. Voting is closed.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,600,700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/study.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='11' cy='16' r='8' fill='%23859ab9'/><circle cx='21' cy='16' r='8' fill='%23d3988a' fill-opacity='.85'/></svg>">
+</head>
+<body>
+<p class="closed" role="note"><strong>Voting is closed.</strong> This is a read-only archive of the study. Answers are not recorded.</p>
+
+<header class="page-head">
+  <h1>It Takes Two: User Study</h1>
+  <p class="by">Anonymous authors</p>
+  <p class="lead">Participants compared our motion with other methods and with motion capture, and rated plans seen from above. Here are the instructions, a few example trials and the results.</p>
+  <p class="links"><a class="pill dark" href="../">Project page</a><a class="pill dark" href="../#demo">Demo</a></p>
+</header>
+
+<section class="text">
+  <h2>The study</h2>
+  <p>Each participant took one online session of 25 motion trials, 5 plan trials and 2 attention trials, in random order. In a <strong>motion trial</strong>, two results for the same dialogue, plan and time window play side by side with the same speech and subtitles, and the participant answers three questions with Left or Right. One of the two is ours; the other is Unified, LDA-dual, LDA, InterAct†, Audio2Photoreal or the motion capture. In a <strong>plan trial</strong>, a plan plays as an animation seen from above, without bodies, and the participant rates two statements from 1 to 5. The plan comes from our planner, the ground truth, the rule-based planner, the Beat-Match planner or static characters.</p>
+  <p>We invited participants individually, without a recruitment platform or payment. 55 completed the study, and we analyze the 50 who passed the attention trials. Of these, 40 reported professional or some experience with animation, games or 3D characters.</p>
+</section>
+
+<main class="band">
+  <div class="wrap">
+    <div class="band-head"><h2>Example trials</h2><div class="segments lang" role="group" aria-label="Language of the study pages"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div></div>
+    <p class="small center">We picked these examples to show each learned baseline once. All dialogues here are synthetic. The answer buttons are switched off.</p>
+    <nav id="trials" class="trials" aria-label="Example trials"></nav>
+
+    <article class="card" id="trial">
+      <p class="trial-task" id="task"></p>
+      <p class="background"><b id="background-label"></b> <span id="background"></span></p>
+      <div id="view-motion"><div class="sides"><span></span><span></span></div>
+        <div id="stage" class="stage" tabindex="0" role="application" aria-label="Two animations side by side. Drag to orbit both. Click first to zoom with the wheel."></div></div>
+      <div id="view-plan" hidden><canvas id="plan" class="plan" role="img" aria-label="Two people seen from above, drawn as discs"></canvas></div>
+      <p id="message" class="message" role="status">Loading…</p>
+      <div class="controls">
+        <button type="button" id="play" class="play" aria-label="Play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M8 5v14l11-7z"/></svg></button>
+        <input type="range" id="seek" min="0" max="1" step="0.01" value="0" aria-label="Time">
+        <span id="time" class="time">0:00 / 0:00</span>
+        <select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+        <button type="button" id="reset" class="pill">Reset view</button>
+      </div>
+      <p id="subtitle" class="subtitle"></p>
+      <ul id="legend" class="legend" hidden></ul>
+      <fieldset id="questions" disabled><legend class="sr">Questions of this trial, switched off</legend></fieldset>
+      <div class="answer"><button type="button" id="reveal" class="pill dark" aria-expanded="false" aria-controls="key">Show which is which</button><p id="key" role="status" hidden></p></div>
+    </article>
+    <p class="small center">Participants saw a human body mesh. This archive replays the same motion on the simple mannequins of our demo, so a small gap or overlap at a touch can come from the mannequin. The plan trials of the study used conversations from the test set; the two plans here are drawn the same way for synthetic dialogues.</p>
+  </div>
+</main>
+
+<section class="text">
+  <h2>What participants read</h2>
+  <p class="small center">The original wording. The language switch above changes these texts too.</p>
+  <details class="page-copy"><summary id="s-consent"></summary><div id="consent"></div></details>
+  <details class="page-copy"><summary id="s-how"></summary><div id="how"></div></details>
+  <details class="page-copy"><summary id="s-demo"></summary><fieldset id="demographics" disabled><legend class="sr">Optional questions, switched off</legend></fieldset></details>
+</section>
+
+<section class="text results">
+  <h2>Results</h2>
+  <p>Participants preferred our motion over every baseline in 85–94% of the trials (model estimates; all significant after Holm correction). They preferred the capture over ours (ours 38%). The two secondary questions agree with the main question on 96.6% of the trials, so they restate this finding rather than add independent evidence.</p>
+  <div class="table-scroll"><table class="paper-table">
+    <caption>Motion: share of trials in which participants preferred ours, in %</caption>
+    <thead><tr><th>Ours against</th><th>Q1 realism</th><th>95% CI</th><th>Q2 gestures and speech</th><th>Q3 interaction</th></tr></thead>
+    <tbody>
+      <tr><td>Unified</td><td>92*</td><td>[87, 95]</td><td>93*</td><td>93*</td></tr>
+      <tr><td>LDA-dual</td><td>86*</td><td>[79, 90]</td><td>85*</td><td>86*</td></tr>
+      <tr><td>LDA</td><td>94*</td><td>[90, 97]</td><td>93*</td><td>94*</td></tr>
+      <tr><td>InterAct†</td><td>85*</td><td>[79, 90]</td><td>85*</td><td>85*</td></tr>
+      <tr><td>Audio2Photoreal</td><td>92*</td><td>[87, 95]</td><td>90*</td><td>91*</td></tr>
+      <tr class="rule"><td>Capture</td><td>38</td><td>[30, 47]</td><td>39</td><td>37</td></tr>
+    </tbody></table></div>
+  <p class="small">Estimates of mixed-effects models with participant and clip random effects. * Holm-adjusted p &lt; 0.05. † Our re-implementation of InterAct.</p>
+  <p>Our plans are rated as high as the ground-truth plans (equivalent within ±0.5 points) and significantly higher than static characters. Per clip, the rule-based and Beat-Match plans are rated about as high as ours on windows with little movement, whereas ours are rated clearly higher than both on windows with clear changes in movement.</p>
+  <div class="table-scroll"><table class="paper-table">
+    <caption>Plans: mean rating, 1 to 5</caption>
+    <thead><tr><th>Plan</th><th>Q1 fits the conversation</th><th>Q2 like real people</th></tr></thead>
+    <tbody>
+      <tr><td><em>Ground-truth plans</em></td><td><em>3.84</em></td><td><em>4.28</em></td></tr>
+      <tr class="rule"><td>Rule-based</td><td>3.64</td><td><u>4.02</u></td></tr>
+      <tr><td>Beat-Match</td><td><u>3.74</u></td><td>3.92</td></tr>
+      <tr><td>Static</td><td>3.40</td><td>3.64</td></tr>
+      <tr class="rule"><td>Our planner</td><td><b>3.88</b></td><td><b>4.10</b></td></tr>
+    </tbody></table></div>
+  <p class="small">Ours minus ground truth in Q1: 0.04, 90% interval [−0.20, 0.29]. Bold: best, underlined: second best, without the ground truth.</p>
+  <details class="page-copy"><summary>Robustness of the main question (Q1)</summary>
+    <div class="table-scroll"><table class="paper-table">
+      <thead><tr><th rowspan="2">Ours against</th><th rowspan="2">Model</th><th colspan="2">Bootstrap, 95%</th><th rowspan="2">Leave one take out</th><th colspan="2">Clips from</th></tr><tr><th>Participants</th><th>Clips</th><th>Test set</th><th>Synthetic</th></tr></thead>
+      <tbody>
+        <tr><td>Unified</td><td>92</td><td>86–95</td><td>83–96</td><td>90–95</td><td>88</td><td>96</td></tr>
+        <tr><td>LDA-dual</td><td>86</td><td>79–89</td><td>77–90</td><td>83–85</td><td>81</td><td>91</td></tr>
+        <tr><td>LDA</td><td>94</td><td>89–96</td><td>88–97</td><td>93–94</td><td>93</td><td>95</td></tr>
+        <tr><td>InterAct†</td><td>85</td><td>78–89</td><td>77–89</td><td>82–86</td><td>82</td><td>88</td></tr>
+        <tr><td>Audio2Photoreal</td><td>92</td><td>86–94</td><td>84–95</td><td>90–92</td><td>89</td><td>95</td></tr>
+        <tr class="rule"><td>Capture</td><td>38</td><td>29–43</td><td>25–47</td><td>29–38</td><td>35</td><td>–</td></tr>
+      </tbody></table></div>
+    <p class="small">Trials preferring ours, in %. Model: the estimate of the first table. Bootstrap: interval of the raw rate over participants and over clips. Leave one take out: range of the raw rate. Clips from: the estimate on each group of clips alone.</p>
+  </details>
+</section>
+<footer class="page-foot">Anonymous authors</footer>
+<noscript><p class="page-foot">The example trials need JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

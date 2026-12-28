@@ -1,0 +1,21 @@
+{
+ "version": "254bf0a697f0",
+ "files": {
+  "assets/constants.json": 41479,
+  "vendor/onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm": 28747738,
+  "models/lower.bin": 35311104,
+  "models/lower.fp16.onnx": 58152,
+  "models/lower.fp32.onnx": 49032,
+  "models/upper.bin": 44327936,
+  "models/upper.fp16.onnx": 73326,
+  "models/upper.fp32.onnx": 61419
+ },
+ "speech": {
+  "version": "b7249d37f37f",
+  "files": {
+   "assets/speech.json": 2409,
+   "models/speech.onnx": 35202,
+   "models/speech.bin": 21383680
+  }
+ }
+}

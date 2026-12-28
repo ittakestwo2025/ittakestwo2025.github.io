@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>It Takes Two: Directable Speech-Conditioned Two-Person Motion Generation</title>
+  <meta name="description" content="Two-person full-body motion from conversational speech, with an explicit, editable plan between a language model and a motion generator.">
+  <link rel="canonical" href="https://ittakestwo2025.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ittakestwo2025.github.io/">
+  <meta property="og:title" content="It Takes Two: Directable Speech-Conditioned Two-Person Motion Generation">
+  <meta property="og:description" content="Two-person full-body motion from conversational speech, with an explicit, editable plan between a language model and a motion generator.">
+  <meta property="og:image" content="https://ittakestwo2025.github.io/figures/teaser_1200.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500|Noto+Sans:400,600,700&amp;display=swap">
+  <link rel="stylesheet" href="css/bulma.min.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <!-- Icons: Font Awesome Free, https://fontawesome.com/license/free (CC BY 4.0) -->
+  <section class="publication-header">
+    <div class="hero-body">
+      <div class="container is-max-widescreen">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">It Takes Two: Directable <span style="white-space:nowrap">Speech-Conditioned</span> <span style="white-space:nowrap">Two-Person</span> Motion Generation</h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="conference-name-block">
+    <div class="column has-text-centered">
+      <div class="title is-4 conference-name">Anonymous authors</div>
+    </div>
+    <div class="column has-text-centered">
+      <div class="publication-links">
+            <span class="link-block"><a class="external-link button is-normal is-rounded" data-link="paper"><span class="icon"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M369.9 97.9L286 14C277 5 264.8-.1 252.1-.1H48C21.5 0 0 21.5 0 48v416c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48V131.9c0-12.7-5.1-25-14.1-34zM332.1 128H256V51.9l76.1 76.1zM48 464V48h160v104c0 13.3 10.7 24 24 24h104v288H48zm250.2-143.7c-12.2-12-47-8.7-64.4-6.5-17.2-10.5-28.7-25-36.8-46.3 3.9-16.1 10.1-40.6 5.4-56-4.2-26.2-37.8-23.6-42.6-5.9-4.4 16.1-.4 38.5 7 67.1-10 23.9-24.9 56-35.4 74.4-20 10.3-47 26.2-51 46.2-3.3 15.8 26 55.2 76.1-31.2 22.4-7.4 46.8-16.5 68.4-20.1 18.9 10.2 41 17 55.8 17 25.5 0 28-28.2 17.5-38.7zm-198.1 77.8c5.1-13.7 24.5-29.5 30.4-35-19 30.3-30.4 35.7-30.4 35zm81.6-190.6c7.4 0 6.7 32.1 1.8 40.8-4.4-13.9-4.3-40.8-1.8-40.8zm-24.4 136.6c9.7-16.9 18-37 24.7-54.7 8.3 15.1 18.9 27.2 30.1 35.5-20.8 4.3-38.9 13.1-54.8 19.2zm131.6-5s-5 6-37.3-7.8c35.1-2.6 40.9 5.4 37.3 7.8z"/></svg></span><span>Paper</span></a></span>
+            <span class="link-block"><a class="external-link button is-normal is-rounded" data-link="code"><span class="icon"><svg viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span><span>Code</span></a></span>
+            <span class="link-block"><a class="external-link button is-normal is-rounded" data-link="dataset"><span class="icon"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448 73.143v45.714C448 159.143 347.667 192 224 192S0 159.143 0 118.857V73.143C0 32.857 100.333 0 224 0s224 32.857 224 73.143zM448 176v102.857C448 319.143 347.667 352 224 352S0 319.143 0 278.857V176c48.125 33.143 136.208 48.572 224 48.572S399.874 209.143 448 176zm0 160v102.857C448 479.143 347.667 512 224 512S0 479.143 0 438.857V336c48.125 33.143 136.208 48.572 224 48.572S399.874 369.143 448 336z"/></svg></span><span>Dataset</span></a></span>
+            <span class="link-block"><a class="external-link button is-normal is-rounded" data-link="video"><span class="icon"><svg viewBox="0 0 576 512" aria-hidden="true"><path d="M336.2 64H47.8C21.4 64 0 85.4 0 111.8v288.4C0 426.6 21.4 448 47.8 448h288.4c26.4 0 47.8-21.4 47.8-47.8V111.8c0-26.4-21.4-47.8-47.8-47.8zm189.4 37.7L416 177.3v157.4l109.6 75.5c21.2 14.6 50.4-.3 50.4-25.8V127.5c0-25.4-29.1-40.4-50.4-25.8z"/></svg></span><span>Video</span></a></span>
+            <span class="link-block"><a class="external-link button is-normal is-rounded" data-link="study"><span class="icon"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM160 368c0 8.84-7.16 16-16 16h-32c-8.84 0-16-7.16-16-16V240c0-8.84 7.16-16 16-16h32c8.84 0 16 7.16 16 16v128zm96 0c0 8.84-7.16 16-16 16h-32c-8.84 0-16-7.16-16-16V144c0-8.84 7.16-16 16-16h32c8.84 0 16 7.16 16 16v224zm96 0c0 8.84-7.16 16-16 16h-32c-8.84 0-16-7.16-16-16v-64c0-8.84 7.16-16 16-16h32c8.84 0 16 7.16 16 16v64z"/></svg></span><span>User Study</span></a></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" id="demo" aria-label="Interactive demo">
+    <iframe data-src="demo/index.html?embed=1" title="Interactive demo: speech, script and generated motion" allow="fullscreen; microphone; clipboard-write"></iframe>
+  </section>
+
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <h2 class="content has-text-centered">Our system takes the speech of two persons as input to generate dynamic full-body interactions, following a plan that can be read and edited.</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small is-light" id="abstract">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">Abstract</h2>
+        <div class="content has-text-justified"><p>Generating full-body interactions between two characters from conversational speech remains challenging beyond in-place gestures, with locomotion, posture changes, and semantic contact. At our data scale, a single network modeling staging and gesture together exhibits a failure we term holistic collapse: its upper body becomes nearly static. As large language models advance, they excel at high-level, semantic staging but remain ill-suited to generating detailed motion, so we ask how a motion generator should work with them. We formulate interaction synthesis as directable generation with an explicit, editable plan as the boundary: the language model decides what happens and when, and the generator decides how. An LLM director writes a timed action script, a deterministic compiler turns it into per-frame paths, headings, postures, and hand contacts for both characters, and a VLM critic revises the script. A two-branch block-wise autoregressive diffusion model executes the plan: the lower body follows each character's path and posture in closed loop, and the upper body denoises both characters jointly from both speech streams, with planned contacts enforced by diffusion-noise optimization. We also introduce InterAct++, a dataset of expressive, contact-dense two-person interactions with synchronized speech. Comprehensive experiments show that our method realizes planned contacts, ties gesture activity to the speaking turns, stays on plan over minutes-long conversations, and follows natural-language director's notes.</p></div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small" id="overview">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">Overview</h2>
+        <div class="content has-text-centered"><p>The planner turns the dialogue into a timed script and a plan. The generator walks the plan with the lower bodies, then moves both upper bodies from both voices.</p></div>
+        <div class="scroll method"><img src="figures/method.webp" width="2401" height="782" style="height:auto" loading="lazy" alt="Left: a language model writes an action script, a compiler turns it into a plan, a critic revises it. Right: a lower-body and an upper-body network generate the motion block by block."></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small is-light" id="video">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">Video</h2>
+        <video id="film-video" src="media/ittakestwo.mp4" poster="media/ittakestwo.webp" width="1920" height="1080" style="height:auto;aspect-ratio:16/9" preload="none" controls playsinline></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small" id="dataset">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">InterAct++ Dataset</h2>
+        <div class="content has-text-justified"><p>InterAct++ adds 564 short clips (1.64 hours, 10.5 seconds on average) of expressive, contact-dense two-person interactions with synchronized speech, such as hugging, shaking hands, waving, patting and high-fives. It covers 141 scenarios in ten categories, performed by eight actors and captured with a 28-camera optical system on a 5 m × 5 m stage.</p></div>
+        <p class="sub">Comparison with existing datasets</p>
+        <div class="scroll"><table class="paper narrow">
+            <thead><tr><th>Dataset</th><th>Body</th><th>Face</th><th>Audio</th><th>Two-person</th><th># Seq.</th><th>Duration</th><th>Mean length</th></tr></thead>
+            <tbody>
+              <tr><td>BEAT</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>2508</td><td>76h</td><td>109s</td></tr>
+              <tr><td>InterHuman</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>7779</td><td>6.56h</td><td>3s</td></tr>
+              <tr><td>ReMoCap</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>112</td><td>2.04h</td><td>65s</td></tr>
+              <tr><td>InterAct</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>241</td><td>8.34h</td><td>125s</td></tr>
+              <tr class="rule"><td><b>InterAct++ (ours)</b></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>564</td><td>1.64h</td><td>10.5s</td></tr>
+            </tbody>
+        </table></div>
+        <p class="sub" style="margin-top:2.25rem">Sample clips from the InterAct++ dataset</p>
+        <div data-group="i_data" data-cols="3"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small is-light" id="planning">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">LLM-based Planning</h2>
+        <div class="content has-text-justified"><p>A language model reads the dialogue and writes who does what, and when. Each spoken line is listed with the actions written for it. On the right is the plan on the floor and the motion that follows it. Click a line or an action to jump there.</p></div>
+        <div class="pager planner">
+          <div class="pages">
+            <div class="page">
+              <div class="planning" data-group="p_intern"><div class="said"><h3>Intern Meets the Director</h3><ol class="script"></ol></div><div class="shown"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div></div>
+            </div>
+            <div class="page">
+              <div class="planning" data-group="p_sit"><div class="said"><h3>Waiting Room Verdict</h3><ol class="script"></ol></div><div class="shown"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div></div>
+            </div>
+            <div class="page">
+              <div class="planning" data-group="p_bakery"><div class="said"><h3>Bakery Closing Shift Blowup</h3><ol class="script"></ol></div><div class="shown"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div></div>
+            </div>
+            <div class="page">
+              <div class="planning" data-group="p_coffee"><div class="said"><h3>Late for the Meeting</h3><ol class="script"></ol></div><div class="shown"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div></div>
+            </div>
+            <div class="page">
+              <div class="planning" data-group="p_ring"><div class="said"><h3>The Missing Ring</h3><ol class="script"></ol></div><div class="shown"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div></div>
+            </div>
+            <div class="page">
+              <div class="planning" data-group="p_frosting"><div class="said"><h3>The Frosting Bandit</h3><ol class="script"></ol></div><div class="shown"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div></div>
+            </div>
+            <div class="page">
+              <div class="planning" data-group="p_tour"><div class="said"><h3>The New Hire Walkthrough</h3><ol class="script"></ol></div><div class="shown"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div></div>
+            </div>
+            <div class="page">
+              <div class="planning" data-group="p_waltz"><div class="said"><h3>Grandpa’s Kitchen Waltz</h3><ol class="script"></ol></div><div class="shown"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div></div>
+            </div>
+            <div class="page">
+              <div class="planning" data-group="p_chess"><div class="said"><h3>Grandpa’s Chess Win</h3><ol class="script"></ol></div><div class="shown"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div></div>
+            </div>
+            <div class="page">
+              <div class="planning" data-group="p_garage"><div class="said"><h3>Parking Garage Verdict</h3><ol class="script"></ol></div><div class="shown"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div></div>
+            </div>
+            <div class="page">
+              <div class="planning" data-group="p_hug"><div class="said"><h3>The Hug That Missed</h3><ol class="script"></ol></div><div class="shown"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div></div>
+            </div>
+            <div class="page">
+              <div class="planning" data-group="p_loan"><div class="said"><h3>Bakery Loan Approved</h3><ol class="script"></ol></div><div class="shown"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small" id="editing">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">Editing the Plan</h2>
+        <div class="content has-text-centered"><p>The script can be edited by hand, or changed with a note in plain language. Over 291 notes on 60 scenes, the planner carries out 91.1%.</p></div>
+        <div class="pager">
+          <div class="pages">
+            <div class="page">
+              <div class="pair"><p class="prompt">Using the note:<br><q>When Mom says “I was. Come here, sweetheart.”, Mina sits down.</q></p><div data-group="d_sit"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div><p class="line"></p></div></div>
+            </div>
+            <div class="page">
+              <div class="pair"><p class="prompt">Using the note:<br><q>At the end of the scene Margaret walks away to the far side of the room, ending at least 3 metres from Daniel.</q></p><div data-group="d_away"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div><p class="line"></p></div></div>
+            </div>
+            <div class="page">
+              <div class="pair"><p class="prompt">Editing the script:<br>Dani leaves at 13.0 s instead of 10.6 s</p><div data-group="d_when"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div><p class="line"></p></div></div>
+            </div>
+            <div class="page">
+              <div class=""><p class="prompt">Changing the start:<br>the same dialogue from three starting positions</p><div data-group="d_layout"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div><p class="line"></p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small is-light" id="results">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">Two-person Conversational Motion Generation Results</h2>
+        <div class="content has-text-centered"><p>Conversations of the test set, with recorded speech. Click a clip to hear it.</p></div>
+        <div class="pager split">
+          <div class="pages">
+            <div class="page">
+              <div class="row2">
+              <figure class="clip" data-clip="g_hug_partners" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for A married couple, test set"><video poster="media/g_hug_partners.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Husband and wife</b></p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_test_news" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Two co-workers, test set"><video poster="media/g_test_news.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Two co-workers</b></p><p class="line"></p></figcaption></figure>
+              </div>
+            </div>
+            <div class="page">
+              <div class="row2">
+              <figure class="clip" data-clip="g_test_diner" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for A guest and a waitress, test set"><video poster="media/g_test_diner.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>A guest and a waitress</b></p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_test_wedding" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for At a wedding, test set"><video poster="media/g_test_wedding.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Meeting at a wedding</b></p><p class="line"></p></figcaption></figure>
+              </div>
+            </div>
+            <div class="page">
+              <div class="row2">
+              <figure class="clip" data-clip="g_test_party" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for A married couple, test set"><video poster="media/g_test_party.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Husband and wife, old stories</b></p><p class="line"></p></figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small" id="comparison">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">Comparison with Other Co-Speech Motion Synthesis Methods</h2>
+        <div class="content has-text-centered"><p>Every method gets the same voices. The plan is taken from the capture: InterAct† receives only action labels derived from it, and Audio2Photoreal does not use it.</p></div>
+        <div class="pager">
+          <div class="pages">
+            <div class="page">
+              <div data-group="c_213" data-cols="3"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div><p class="line"></p></div>
+            </div>
+            <div class="page">
+              <div data-group="c_055" data-cols="3"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div><p class="line"></p></div>
+            </div>
+            <div class="page">
+              <div data-group="c_307" data-cols="3"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div><p class="line"></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small is-light" id="ablation">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">Ablation Study</h2>
+        <div class="content has-text-centered"><p>One part of our method is removed at a time, on the test set.</p></div>
+        <div class="pager">
+          <div class="pages">
+            <div class="page">
+              <div class="pair"><p class="prompt"><b>Without contact optimization</b><br>22% of the planned contact frames are met instead of 91%.</p><div data-group="a_contact"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div><p class="line"></p></div></div>
+            </div>
+            <div class="page">
+              <div class="pair"><p class="prompt"><b>Without speech input</b><br>The arms no longer follow the voice: correlation −0.01 instead of 0.56.</p><div data-group="a_speech"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div><p class="line"></p></div></div>
+            </div>
+            <div class="page">
+              <div class="pair"><p class="prompt"><b>Without the control signals</b><br>Listeners rest 7% of the time, against 36% in the capture.</p><div data-group="a_control"><div class="play"><button type="button" class="tiles"></button></div><div class="at"></div><p class="line"></p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small" id="wild">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">Results on In-the-wild Dialogues</h2>
+        <div class="content has-text-centered"><p>A language model wrote these dialogues, and text-to-speech voiced them.</p></div>
+        <div class="pager split">
+          <div class="pages">
+            <div class="page">
+              <div class="row3">
+              <figure class="clip" data-clip="g_shake_intern" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Intern Meets the Director"><video poster="media/g_shake_intern.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Handshake</b><br>Intern Meets the Director</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_help_glasses" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for The Dropped Reading Glasses"><video poster="media/g_help_glasses.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Picking up the glasses</b><br>The Dropped Reading Glasses</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_sit_waiting" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Waiting Room Verdict"><video poster="media/g_sit_waiting.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Sitting down together</b><br>Waiting Room Verdict</p><p class="line"></p></figcaption></figure>
+              </div>
+            </div>
+            <div class="page">
+              <div class="row3">
+              <figure class="clip" data-clip="g_dance_kitchen" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Grandpa’s Kitchen Waltz"><video poster="media/g_dance_kitchen.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Taking a hand</b><br>Grandpa’s Kitchen Waltz</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_hug_bus" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Grandpa’s Bus Stop Send-Off"><video poster="media/g_hug_bus.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>A goodbye up close</b><br>Grandpa’s Bus Stop Send-Off</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_quarrel_table" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Table Six"><video poster="media/g_quarrel_table.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Quarrel</b><br>Table Six</p><p class="line"></p></figcaption></figure>
+              </div>
+            </div>
+            <div class="page">
+              <div class="row3">
+              <figure class="clip" data-clip="g_talk_notebook" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for The Burnt Recipe Notebook"><video poster="media/g_talk_notebook.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Explaining the worry</b><br>The Burnt Recipe Notebook</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_help_rink" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Slipped on the Rink"><video poster="media/g_help_rink.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Helping up</b><br>Slipped on the Rink</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_tea" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Tea for Two at the Window Table"><video poster="media/g_tea.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Talking over tea</b><br>Tea for Two at the Window Table</p><p class="line"></p></figcaption></figure>
+              </div>
+            </div>
+            <div class="page">
+              <div class="row3">
+              <figure class="clip" data-clip="g_help_aquarium" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Lost in the Aquarium"><video poster="media/g_help_aquarium.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Crouching to a child</b><br>Lost in the Aquarium</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_walk_lift" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Late for the Meeting"><video poster="media/g_walk_lift.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Handing over, then walking</b><br>Late for the Meeting</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_shake_missed" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for The Hug That Missed"><video poster="media/g_shake_missed.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Making up</b><br>The Hug That Missed</p><p class="line"></p></figcaption></figure>
+              </div>
+            </div>
+            <div class="page">
+              <div class="row3">
+              <figure class="clip" data-clip="g_highfive" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Grandpa’s Chess Win"><video poster="media/g_highfive.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Cheering him on</b><br>Grandpa’s Chess Win</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_help_cane" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for The Dropped Cane"><video poster="media/g_help_cane.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Reaching for the cane</b><br>The Dropped Cane</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_walk_tour" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for The New Hire Walkthrough"><video poster="media/g_walk_tour.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Showing around</b><br>The New Hire Walkthrough</p><p class="line"></p></figcaption></figure>
+              </div>
+            </div>
+            <div class="page">
+              <div class="row3">
+              <figure class="clip" data-clip="g_sit_results" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for The Test Results"><video poster="media/g_sit_results.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Taking a seat</b><br>The Test Results</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_meet_bakery" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Bakery Loan Approved"><video poster="media/g_meet_bakery.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Good news</b><br>Bakery Loan Approved</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_hug_quick" style="--r:0.8"><button type="button" class="stage" aria-label="Sound for Grandpa’s Hug Too Much"><video poster="media/g_hug_quick.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Stepping closer</b><br>Grandpa’s Hug Too Much</p><p class="line"></p></figcaption></figure>
+              </div>
+            </div>
+            <div class="page">
+              <div class="just">
+              <figure class="clip" data-clip="g_chase" style="--r:1.25"><button type="button" class="stage" aria-label="Sound for The Frosting Bandit"><video poster="media/g_chase.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Chase</b><br>The Frosting Bandit</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_walk_garage" style="--r:1.25"><button type="button" class="stage" aria-label="Sound for Parking Garage Verdict"><video poster="media/g_walk_garage.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Walking to the elevator</b><br>Parking Garage Verdict</p><p class="line"></p></figcaption></figure>
+              </div>
+            </div>
+            <div class="page">
+              <div class="just">
+              <figure class="clip" data-clip="g_meet_arrivals" style="--r:2.1"><button type="button" class="stage" aria-label="Sound for Grandpa at the Arrivals Gate"><video poster="media/g_meet_arrivals.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Reunion</b><br>Grandpa at the Arrivals Gate</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_bye_cafe" style="--r:2.1"><button type="button" class="stage" aria-label="Sound for After the Late Shift"><video poster="media/g_bye_cafe.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Leaving</b><br>After the Late Shift</p><p class="line"></p></figcaption></figure>
+              </div>
+            </div>
+            <div class="page">
+              <div class="just">
+              <figure class="clip" data-clip="g_help_ring" style="--r:1.781"><button type="button" class="stage" aria-label="Sound for The Missing Ring"><video poster="media/g_help_ring.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Searching the floor</b><br>The Missing Ring</p><p class="line"></p></figcaption></figure>
+              <figure class="clip" data-clip="g_quarrel_bakery" style="--r:1.5"><button type="button" class="stage" aria-label="Sound for Bakery Closing Shift Blowup"><video poster="media/g_quarrel_bakery.webp" preload="none" playsinline muted></video></button><div class="at"></div><figcaption><p><b>Walking out</b><br>Bakery Closing Shift Blowup</p><p class="line"></p></figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small is-light" id="long">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">A Long Conversation</h2>
+        <div class="content has-text-centered"><p>More than three and a half minutes, generated in one take without cuts.</p></div>
+        <div class="long">
+          <video id="long-video" poster="media/l_mug.webp" preload="none" playsinline></video>
+          <div id="long-bar"></div>
+          <p class="line" id="long-line"></p>
+          <div class="jump" id="jump"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small" id="numbers">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">Quantitative Results</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Quantitative comparison">
+        <table class="paper">
+          <thead>
+            <tr><th></th><th class="group" colspan="8">Plan from the capture</th><th class="group split" colspan="6">Plan by the language model</th></tr>
+            <tr><th scope="col">Method</th><th scope="col">FPD<br>↓</th><th scope="col">Div.<br>→</th><th scope="col">FS<br>cm/f ↓</th><th scope="col">FDD<br>↓</th><th scope="col">FDDD<br>↓</th><th scope="col">X-Pen.<br>% ↓</th><th scope="col">S-Pen.<br>% ↓</th><th scope="col">Contact<br>% ↑</th><th scope="col" class=split>FPD<br>↓</th><th scope="col">FDD<br>↓</th><th scope="col">FDDD<br>↓</th><th scope="col">X-Pen.<br>% ↓</th><th scope="col">S-Pen.<br>% ↓</th><th scope="col">Contact<br>% ↑</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>Capture</td><td>0.0</td><td>10.3</td><td>0.019</td><td>0.0</td><td>0.0</td><td>0.7</td><td>3.2</td><td>99.9</td><td class=split>0.0</td><td>0.0</td><td>0.0</td><td>0.7</td><td>3.2</td><td>27.8</td></tr>
+          <tr class="rule"><td>Unified</td><td>31.0</td><td><u>10.0</u></td><td><u>0.032</u></td><td>2.3</td><td>35.2</td><td><b>0.2</b></td><td>20.4</td><td>13.9</td><td class=split>96.3</td><td>49.9</td><td>306</td><td>7.0</td><td>25.1</td><td><u>37.6</u></td></tr>
+          <tr><td>Unified + contact opt.</td><td>30.5</td><td><b>10.3</b></td><td><u>0.032</u></td><td><u>2.2</u></td><td>34.9</td><td>1.8</td><td>11.9</td><td><u>89.9</u></td><td class=split>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+          <tr><td>LDA-dual</td><td>26.1</td><td><u>10.6</u></td><td>0.044</td><td>2.4</td><td><u>23.0</u></td><td>5.9</td><td>18.5</td><td>19.1</td><td class=split>71.9</td><td>47.8</td><td><u>276</u></td><td>3.2</td><td>31.0</td><td>26.2</td></tr>
+          <tr><td>LDA</td><td>226.2</td><td>18.2</td><td>0.040</td><td>17909</td><td>2673</td><td>4.5</td><td>11.6</td><td>1.2</td><td class=split>188.8</td><td>4987</td><td>990</td><td>3.5</td><td>11.3</td><td>3.4</td></tr>
+          <tr><td>InterAct†</td><td>26.8</td><td>7.8</td><td>0.040</td><td>136</td><td>1115</td><td>6.8</td><td>8.5</td><td>15.8</td><td class=split>43.4</td><td><b>23.5</b></td><td>1105</td><td><u>2.0</u></td><td>3.6</td><td>4.9</td></tr>
+          <tr><td>Audio2Photoreal</td><td><b>22.7</b></td><td>6.2</td><td>0.044</td><td>107</td><td>177</td><td><u>1.4</u></td><td><b>1.1</b></td><td>2.5</td><td class=split><b>22.7</b></td><td><u>25.9</u></td><td>403</td><td><b>1.1</b></td><td><b>1.1</b></td><td>0.9</td></tr>
+          <tr class="rule ours"><td>Ours</td><td><u>23.7</u></td><td>7.3</td><td><b>0.020</b></td><td><b>1.7</b></td><td><b>0.2</b></td><td>2.6</td><td><u>1.7</u></td><td><b>91.2</b></td><td class=split><u>30.9</u></td><td>48.1</td><td><b>190</b></td><td>5.7</td><td><u>2.2</u></td><td><b>91.7</b></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="fine">Mean over 3 seeds. <b>Bold</b>: best, <u>underlined</u>: second best, capture excluded. FPD, FDD, FDDD: Fréchet distances to the capture of the motion, of the distance between the two and of how they face each other. Div.: diversity, closer to the capture is better. FS: foot sliding. X-Pen., S-Pen.: frames in which a body enters the partner or itself. Contact: planned contact frames that are met. On the right, the plan differs from the staging of the capture. † Our re-implementation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small is-light" id="bibtex">
+    <div class="hero-body">
+      <div class="wide">
+        <h2 class="title is-3 has-text-centered">BibTeX</h2>
+        <pre>@misc{ittakestwo,
+  title  = {It Takes Two: Directable Speech-Conditioned Two-Person Motion Generation},
+  author = {Anonymous},
+  note   = {Under review}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container is-max-desktop">
+      <div class="content">
+        <p>This website is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+        <p>Website source code based on the <a href="https://nerfies.github.io/">Nerfies</a> project page.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/links.js"></script>
+  <script src="js/clips.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

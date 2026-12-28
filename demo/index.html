@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>It Takes Two: Interactive Demo</title>
+  <meta name="robots" content="noindex">
+  <script>if (new URLSearchParams(location.search).get('embed') !== '1') location.replace('../#demo');   // the demo is a part of the homepage</script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,600,700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/demo.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='11' cy='16' r='8' fill='%23859ab9'/><circle cx='21' cy='16' r='8' fill='%23d3988a' fill-opacity='.85'/></svg>">
+</head>
+<body>
+<main id="app">
+  <nav id="strip" class="strip" aria-label="Scenes"></nav>
+  <div class="columns">
+
+    <section class="col" aria-labelledby="h-dialogue">
+      <h2 id="h-dialogue"><i>1</i>The dialogue</h2>
+      <div id="own" class="own" hidden></div>
+      <div id="read" class="read">
+        <h3 id="title">Loading…</h3>
+        <p id="summary" class="small"></p>
+        <dl id="facts" class="facts"></dl>
+        <div id="lines" class="list grow" aria-label="Transcript"></div>
+        <button type="button" class="pill" id="own-edit" hidden>Edit the dialogue</button>
+      </div>
+    </section>
+
+    <section class="col" aria-labelledby="h-script">
+      <h2 id="h-script"><i>2</i>The director</h2>
+      <p id="own-wait" class="small" hidden>Finish the dialogue first. You then get a prompt for a language model, which writes the script: who walks, turns, sits or touches, and when.</p>
+      <p id="intro" class="small">A language model reads the dialogue and decides who does what, and at which line.</p>
+      <div id="variants" class="variants" hidden></div>
+      <div id="words" class="list grow" role="group" aria-label="The script: every line and the actions that go with it"></div>
+      <div id="edit" class="edit" hidden>
+        <div class="tabs"><b id="edit-title">Edit the script</b><button type="button" class="link end" id="back">Back to the list</button></div>
+        <p class="small" id="live-note"></p>
+        <div class="row"><button type="button" class="pill" id="copy">Copy the prompt</button><button type="button" class="link" id="show-prompt" aria-expanded="false" aria-controls="prompt">Show it</button><button type="button" class="link end" id="restore" hidden>Restore ours</button></div>
+        <pre id="prompt" class="prompt" tabindex="0" hidden></pre>
+        <textarea id="script-json" class="grow" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="The director's script as JSON"></textarea>
+      </div>
+      <p id="watch-note" class="small" hidden>This scene is for watching. To change a script, pick one of the scenes marked <em>try it</em>.</p>
+      <div id="run" class="run">
+        <div id="check" class="check-line" role="status"></div>
+        <details id="checks-box" class="small"><summary>What is checked</summary><ul id="checks"></ul></details>
+        <div class="row"><button type="button" class="pill" id="change">Change the script</button><button type="button" class="pill" id="compile" hidden>Show my plan</button><button type="button" class="pill dark" id="download">Download</button><button type="button" class="pill dark" id="generate" disabled hidden>Generate motion</button></div>
+        <div class="row small"><label id="seed-row" hidden>Seed <input type="number" id="seed" min="0" max="9999" step="1" value="0" inputmode="numeric"></label><span id="size" role="status"></span></div>
+        <div id="progress" class="progress" hidden><div><span></span></div><p></p><button type="button" class="link" id="cancel">Cancel</button></div>
+      </div>
+    </section>
+
+    <section class="col wide" aria-labelledby="h-motion">
+      <div class="row head"><h2 id="h-motion"><i>3</i>The motion</h2><div id="sources" class="segments" role="group" aria-label="Which motion to show"></div></div>
+      <div id="view" class="view">
+        <div id="stage" class="stage" tabindex="0" role="application" aria-label="3D view. Drag to orbit. Click it first to zoom with the wheel. Space plays or pauses, the left and right arrows seek.">
+          <div id="message" class="stage-message">Loading…</div>
+          <p id="source-note" class="source-note"></p>
+          <div class="stage-tools"><button type="button" id="reset">Reset view</button><button type="button" id="full">Full screen</button></div>
+          <figure class="inset"><canvas id="map" aria-label="The plan from above: both paths, headings and planned contacts"></canvas><figcaption>Plan from above</figcaption></figure>
+        </div>
+        <p id="subtitle" class="subtitle"></p>
+      </div>
+      <div class="controls">
+        <button type="button" id="play" class="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M8 5v14l11-7z"/></svg></button>
+        <button type="button" id="sound" class="pill dark" hidden>Play with sound</button>
+        <span id="time" class="time">0:00 / 0:00</span><span class="spacer"></span>
+        <label><input type="checkbox" id="names" checked> Names</label><label><input type="checkbox" id="subs" checked> Subtitles</label>
+      </div>
+      <div id="timeline" role="slider" tabindex="0" aria-label="Time" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
+    </section>
+  </div>
+  <details class="about">
+    <summary>What you are looking at</summary>
+    <p>A <em>director</em>, a language model, reads the dialogue and writes a short script: who walks where, who turns, sits or touches the other, and when. A compiler turns the script into a <em>plan</em> of paths, headings, postures and contact times. Two diffusion networks, one for the lower and one for the upper body, then generate both people's motion from the plan and the two voices.</p>
+    <p>Our scripts are the director's answer after its automatic review rounds, so a single answer from your model may be rougher; the checks tell you what to fix. In a script, A and B are the first and the second person. Positions are metres on the map, with X to the right and Y up.</p>
+    <p><strong>Paper result</strong> is precomputed with the full system of the paper. <strong>Generated here</strong> is computed on your device by the same two networks, without the contact optimization, which is too slow for a browser. Most planned touches therefore do not connect, and hands may pass through a body. The dialogues of the examples are written by a language model and their voices are synthetic. With <strong>your own dialogue</strong>, word times are estimated from the text and the length of each recording, and everything you write or record stays on your device.</p>
+    <p>The characters are simple mannequins drawn by this page. They follow the generated joint rotations, but they are not the body model used in the paper and the video, so a small gap or overlap at a touch can come from the mannequin. The grey seats are placed under the generated sits for display. 3D rendering by <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>, MIT licence (<a href="vendor/three/LICENSE" target="_blank">copy</a>).</p>
+  </details>
+</main>
+<noscript><p>This demo needs JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
